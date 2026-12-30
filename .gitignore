@@ -1,0 +1,10 @@
+# Python virtual environment
+/ruqvani/Include/
+/ruqvani/Lib/
+/ruqvani/Scripts/
+/ruqvani/pyvenv.cfg
+
+__pycache__/
+*.pyc
+
+.env
