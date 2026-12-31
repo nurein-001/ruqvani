@@ -13,9 +13,10 @@ def register_user(user: CreateUser, db: Session = Depends(get_db)):
     hashed_password = hash_password(user.password)
     user.password = hashed_password
 
-    new_user = User(**user.dict())
+    new_user = User(**user.model_dump())
     db.add(new_user)
-    db.commit
+    db.commit()
+    db.refresh(new_user)
 
     return new_user
 

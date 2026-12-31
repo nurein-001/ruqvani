@@ -1,11 +1,11 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, ConfigDict, EmailStr
 from datetime import datetime
 from typing import Optional
 
 
 class CreateUser(BaseModel):
     first_name: str
-    last_name:str
+    last_name: str
     username: str
     email: EmailStr
     age: int
@@ -16,10 +16,9 @@ class UserResponse(BaseModel):
     id: int
     username: str
     email: EmailStr
-    date_joined = datetime
+    date_joined: datetime
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class UserLogin(BaseModel):
@@ -34,6 +33,6 @@ class Token(BaseModel):
 
 
 class TokenData(BaseModel):
-    id : Optional[str] = None
+    id: Optional[int] = None
 
 
